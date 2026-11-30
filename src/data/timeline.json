@@ -109,13 +109,12 @@
       {
          "id": "salvida",
          "title": "Salvida",
-         "date": "2025-09",
-         "estimatedDate": true,
-         "description": "Production website.",
+         "date": "2025-03",
+         "description": "Booking system specialised in transport for people with reduced mobility: user and admin profiles, calendar-based bookings.",
          "image": null,
          "web": "https://www.salvida.es",
          "repo": null,
-         "tech": []
+         "tech": ["Astro", "React", "TypeScript", "Nanostores", "Python"]
       }
    ]
 }
