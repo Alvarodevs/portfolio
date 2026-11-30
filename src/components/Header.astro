@@ -1,14 +1,64 @@
+---
+const stack = ["HTML & CSS", "JavaScript", "TypeScript", "React", "Redux Toolkit", "React Query", "Zustand", "Vue", "Node", "Express", "Python", "Flask"];
+---
+
 <header class="site-header">
-   <a href="#top" class="site-header__brand">
-      <span class="site-header__dot" aria-hidden="true"></span>
-      Álvaro Garzón
-   </a>
+   <div class="site-header__id">
+      <p class="site-header__kicker">Full stack developer · San Fernando (Cádiz), Spain</p>
+      <h1 class="site-header__name">Álvaro Garzón Delgado</h1>
+      <div class="about" data-about>
+         <button type="button" class="about__btn" aria-expanded="false" aria-controls="about-panel" data-about-btn>
+            About me
+         </button>
+         <div class="about__panel" id="about-panel" role="dialog" aria-label="About me">
+            <div class="about__card">
+               <p class="about__text">
+                  Constancy, continuous learning, co-working, communicative and social skills are some of the points
+                  that define me, all of them necessary for a successful development of any project.
+               </p>
+               <ul class="about__stack" aria-label="Stack">
+                  {stack.map((s) => <li class="chip">{s}</li>)}
+               </ul>
+            </div>
+         </div>
+      </div>
+   </div>
    <nav class="site-header__nav" aria-label="Main">
-      <a href="#timeline" class="site-header__link">Timeline</a>
+      <a class="site-header__icon" href="https://github.com/Alvarodevs" target="_blank" rel="noreferrer" aria-label="GitHub">
+         <svg viewBox="0 0 496 512" aria-hidden="true"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"></path></svg>
+         <span>GitHub</span>
+      </a>
+      <a
+         class="site-header__icon"
+         href="https://www.linkedin.com/in/alvarodevs4you/"
+         target="_blank"
+         rel="noreferrer"
+         aria-label="LinkedIn"
+      >
+         <svg viewBox="0 0 448 512" aria-hidden="true"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"></path></svg>
+         <span>LinkedIn</span>
+      </a>
       <a href="#contact" class="site-header__link">Contact</a>
       <button type="button" class="btn btn--accent" data-open-cv>Get my CV</button>
    </nav>
 </header>
+
+<script>
+   // Hover opens it on desktop (CSS); a tap/click toggles it for touch and keyboard users.
+   const about = document.querySelector<HTMLElement>("[data-about]");
+   const btn = about?.querySelector<HTMLButtonElement>("[data-about-btn]");
+   const set = (open: boolean) => {
+      about?.classList.toggle("is-open", open);
+      btn?.setAttribute("aria-expanded", String(open));
+   };
+   btn?.addEventListener("click", () => set(!about?.classList.contains("is-open")));
+   about?.addEventListener("mouseenter", () => btn?.setAttribute("aria-expanded", "true"));
+   about?.addEventListener("mouseleave", () => set(false));
+   document.addEventListener("keydown", (e) => e.key === "Escape" && set(false));
+   document.addEventListener("click", (e) => {
+      if (about && !about.contains(e.target as Node)) set(false);
+   });
+</script>
 
 <style>
    .site-header {
@@ -21,43 +71,143 @@
       justify-content: space-between;
       gap: 1rem;
       padding: 0 clamp(1rem, 4vw, 2.5rem);
-      background: color-mix(in srgb, var(--paper) 88%, transparent);
+      background: color-mix(in srgb, var(--paper) 92%, transparent);
       backdrop-filter: blur(6px);
       border-bottom: 1px solid var(--line);
    }
-   .site-header__brand {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-weight: 700;
-      text-decoration: none;
-      white-space: nowrap;
+   .site-header__id {
+      min-width: 0;
    }
-   .site-header__dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent);
+   .site-header__kicker {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+   }
+   .site-header__name {
+      margin: 0.1rem 0 0.25rem;
+      font-size: clamp(1.45rem, 3.6vw, 2.6rem);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
    }
    .site-header__nav {
       display: flex;
       align-items: center;
-      gap: clamp(0.6rem, 2vw, 1.5rem);
+      gap: clamp(0.5rem, 1.6vw, 1.25rem);
    }
-   .site-header__link {
+   .site-header__link,
+   .site-header__icon {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
       text-decoration: none;
       font-size: 0.92rem;
    }
-   .site-header__link:hover {
+   .site-header__icon svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+   }
+   .site-header__link:hover,
+   .site-header__icon:hover span {
       text-decoration: underline;
       text-underline-offset: 4px;
    }
-   @media (max-width: 480px) {
-      .site-header__link[href="#timeline"] {
+
+   .about {
+      position: relative;
+      display: inline-block;
+   }
+   .about__btn {
+      padding: 0.15rem 0.7rem;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      background: transparent;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      cursor: pointer;
+   }
+   .about:hover .about__btn,
+   .about.is-open .about__btn {
+      background: var(--ink);
+      color: var(--paper);
+   }
+   .about__panel {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      /* transparent padding bridges the gap so the hover doesn't drop */
+      padding-top: 0.6rem;
+      width: min(560px, calc(100vw - 2rem));
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-4px);
+      transition:
+         opacity 0.18s,
+         transform 0.18s,
+         visibility 0.18s;
+   }
+   @media (hover: hover) {
+      .about:hover .about__panel {
+         opacity: 1;
+         visibility: visible;
+         transform: none;
+      }
+   }
+   .about.is-open .about__panel {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+   }
+   .about__card {
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 1rem 1.1rem;
+   }
+   .about__text {
+      margin: 0 0 0.8rem;
+      font-size: 1rem;
+      line-height: 1.55;
+   }
+   .about__stack {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+   }
+
+   @media (max-width: 860px) {
+      .site-header__icon span {
          display: none;
       }
-      .site-header__brand {
-         font-size: 0.92rem;
+   }
+   @media (max-width: 600px) {
+      .site-header {
+         align-items: flex-start;
+         padding-top: 0.6rem;
+      }
+      .site-header__kicker {
+         font-size: 0.62rem;
+         white-space: nowrap;
+         overflow: hidden;
+         text-overflow: ellipsis;
+      }
+      .site-header__nav {
+         position: absolute;
+         right: 1rem;
+         bottom: 0.6rem;
+      }
+      .site-header__link {
+         font-size: 0.85rem;
+      }
+      .site-header__nav .btn {
+         padding: 0.35rem 0.7rem;
+         font-size: 0.8rem;
       }
    }
 </style>

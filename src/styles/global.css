@@ -7,7 +7,7 @@
    --accent: #d9542b;
    --sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-   --header-h: 60px;
+   --header-h: 118px;
    color-scheme: light;
 }
 
@@ -15,6 +15,12 @@
 *::before,
 *::after {
    box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+   :root {
+      --header-h: 132px;
+   }
 }
 
 html {
