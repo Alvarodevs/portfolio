@@ -98,13 +98,12 @@
       {
          "id": "eshame-cuenta",
          "title": "Eshame Cuenta",
-         "date": "2025-03",
-         "estimatedDate": true,
-         "description": "Production website.",
+         "date": "2026-08",
+         "description": "Civic PWA to report and follow up local issues in your city as shareable complaint cards, with PDF export and multi-language support.",
          "image": null,
          "web": "https://www.eshamecuenta.com",
          "repo": null,
-         "tech": []
+         "tech": ["Astro", "React", "TypeScript", "TanStack Query", "Zustand", "Flask", "Supabase"]
       },
       {
          "id": "salvida",
