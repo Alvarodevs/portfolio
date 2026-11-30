@@ -87,7 +87,7 @@
       {
          "id": "movies",
          "title": "Movies app",
-         "date": "2023-02",
+         "date": "2022-12",
          "estimatedDate": true,
          "description": "Movie browser built as a technical test.",
          "image": "movies_react.png",

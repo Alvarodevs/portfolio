@@ -137,8 +137,8 @@ const points = events.map((e) => ({ id: e.id, kind: e.kind, year: e.year, title:
 <style>
    .timeline {
       position: relative;
-      /* scroll distance: one "screen" of scroll per ~2 steps */
-      height: calc(var(--steps) * 55vh + 100vh);
+      /* scroll distance per point in time (more = the figure travels slower) */
+      height: calc(var(--steps) * 75vh + 100vh);
    }
    .timeline__stage {
       position: sticky;

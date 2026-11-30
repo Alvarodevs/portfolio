@@ -9,7 +9,7 @@ const SVGNS = "http://www.w3.org/2000/svg";
 /** Share of the oval used by the timeline; the rest is a gap so the loop's start and end don't touch. */
 const ARC = 0.9;
 /** Length of one walk cycle, relative to the figure's width. */
-const STRIDE = 0.9;
+const STRIDE = 0.6;
 /** The right end of the oval (where the line is vertical): past it, the figure walks on the inside. */
 const FLIP_AT = 0.5 / ARC;
 
@@ -145,7 +145,7 @@ export function initTimeline() {
       // One walk cycle per stride actually travelled along the oval.
       walkTime += (Math.abs(delta) * length) / (walker.offsetWidth * STRIDE || 60);
       if (reduceMotion) return;
-      gsap.to(walk, { totalTime: walkTime, duration: 0.35, ease: "power1.out", overwrite: true });
+      gsap.to(walk, { totalTime: walkTime, duration: 0.25, ease: "power1.out", overwrite: true });
    }
 
    /* ---------- Figure on the line ---------- */
@@ -226,7 +226,7 @@ export function initTimeline() {
       start: "top top",
       end: "bottom bottom",
       onUpdate: (self) => {
-         gsap.to(state, { p: self.progress, duration: 0.6, ease: "power2.out", overwrite: true, onUpdate: () => render() });
+         gsap.to(state, { p: self.progress, duration: 0.9, ease: "power2.out", overwrite: true, onUpdate: () => render() });
       },
    });
 
