@@ -42,7 +42,7 @@ export function initTimeline() {
       const cx = w / 2;
       const cy = header + (h - header) / 2;
       // Leave room for the year labels on narrow screens.
-      const rx = w < 640 ? w / 2 - 58 : Math.min(w * 0.45, 640);
+      const rx = Math.min(w / 2 - (w < 640 ? 70 : 90), 640);
       // Leave room above the top arc for the figure walking on the outside.
       const ry = Math.min((h - header) * 0.32, w < 640 ? 380 : 300);
 
