@@ -56,17 +56,25 @@ const HOLE = "M448 350L530 335L548 520L640 840L545 840L472 540L452 505Z";
 </script>
 
 <style>
+   /* The worker hangs out of the footer: only the label takes up layout space. */
    .jack {
+      --jack-h: 84px;
+      position: relative;
       display: inline-flex;
       align-items: flex-end;
-      gap: 0.35rem;
+      /* room on the left for the worker (viewBox 620 × 824) */
+      padding-left: calc(var(--jack-h) * 620 / 824 + 0.35rem);
       text-decoration: none;
       color: var(--ink);
    }
    .jack__svg {
-      height: 56px;
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: var(--jack-h);
       width: auto;
       overflow: visible;
+      pointer-events: none;
    }
    .jack__label {
       font-family: var(--mono);
