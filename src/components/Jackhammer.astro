@@ -1,0 +1,90 @@
+---
+/**
+ * Small "under construction" loader for the footer: a worker with a jackhammer (traced
+ * silhouette, mirrored) whose hammer and hands pound towards the zahoralab.uk link.
+ * The hammer + hands are the same path clipped to HAMMER; HOLE is punched out of the body copy.
+ */
+import raw from "../assets/footer/jackhammer.svg?raw";
+
+const viewBox = raw.match(/viewBox="([^"]+)"/)![1];
+const d = raw.match(/\sd="([^"]+)"/)![1];
+const HAMMER = "M400 345L530 335L548 520L640 840L540 840L470 540L445 505L400 470Z";
+const HOLE = "M448 350L530 335L548 520L640 840L545 840L472 540L452 505Z";
+---
+
+<a class="jack" href="https://zahoralab.uk" target="_blank" rel="noreferrer" data-jack>
+   <svg viewBox={viewBox} class="jack__svg" aria-hidden="true" fill="currentColor" fill-rule="evenodd">
+      <defs>
+         <clipPath id="jack-body"><path clip-rule="evenodd" d={`M-100 -100H760V960H-100Z${HOLE}`}></path></clipPath>
+         <clipPath id="jack-hammer"><path d={HAMMER}></path></clipPath>
+      </defs>
+      <g class="jack__body"><path d={d} clip-path="url(#jack-body)"></path></g>
+      <g class="jack__hammer"><path d={d} clip-path="url(#jack-hammer)"></path></g>
+      <g class="jack__debris">
+         <circle cx="640" cy="810" r="9"></circle>
+         <circle cx="652" cy="800" r="6"></circle>
+         <circle cx="632" cy="796" r="5"></circle>
+      </g>
+   </svg>
+   <span class="jack__label">zahoralab.uk</span>
+</a>
+
+<script>
+   import { gsap } from "gsap";
+
+   const jack = document.querySelector<HTMLElement>("[data-jack]");
+   if (jack && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      // hammer pounds along its shaft (≈65° down to the right), the body shakes with it
+      gsap.timeline({ repeat: -1, repeatDelay: 0.5 })
+         .to(jack.querySelector(".jack__hammer"), { x: 9, y: 22, duration: 0.06, ease: "power2.in", repeat: 9, yoyo: true }, 0)
+         .to(jack.querySelector(".jack__body"), { x: 2, y: 5, duration: 0.06, repeat: 9, yoyo: true }, 0);
+      jack.querySelectorAll(".jack__debris circle").forEach((c, i) => {
+         gsap.fromTo(
+            c,
+            { x: 0, y: 0, opacity: 0 },
+            {
+               keyframes: { x: [0, 30 + i * 18, 60 + i * 25], y: [0, -70 - i * 20, 10], opacity: [1, 1, 0] },
+               duration: 0.7,
+               ease: "power1.out",
+               repeat: -1,
+               repeatDelay: 0.5,
+               delay: 0.05 * i,
+            },
+         );
+      });
+   }
+</script>
+
+<style>
+   /* The worker hangs out of the footer: only the label takes up layout space. */
+   .jack {
+      --jack-h: 84px;
+      position: relative;
+      display: inline-flex;
+      align-items: flex-end;
+      /* room on the left for the worker (viewBox 620 × 824) */
+      padding-left: calc(var(--jack-h) * 620 / 824 + 0.35rem);
+      text-decoration: none;
+      color: var(--ink);
+   }
+   .jack__svg {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: var(--jack-h);
+      width: auto;
+      overflow: visible;
+      pointer-events: none;
+   }
+   .jack__label {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      line-height: 1;
+      padding-bottom: 1px;
+   }
+   .jack:hover .jack__label {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+   }
+</style>

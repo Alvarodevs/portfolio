@@ -1,0 +1,347 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import data from "../data/timeline.json";
+import Evolution from "./Evolution.astro";
+
+const images = import.meta.glob<{ default: ImageMetadata }>("../assets/projects/*.png", { eager: true });
+const imageFor = (name: string | null) => (name ? images[`../assets/projects/${name}`]?.default : undefined);
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const fmt = (ym: string | null) => {
+   if (!ym) return "Today";
+   const [y, m] = ym.split("-").map(Number);
+   return `${MONTHS[m - 1]} ${y}`;
+};
+
+type Event = {
+   id: string;
+   kind: "project" | "experience";
+   key: string; // date used for ordering
+   title: string;
+   subtitle: string;
+   when: string;
+   year: string;
+   description: string;
+   tech: string[];
+   estimated: boolean;
+   web?: string | null;
+   repo?: string | null;
+   image?: ImageMetadata;
+};
+
+const events: Event[] = [
+   ...data.experience.map((e) => ({
+      id: e.id,
+      kind: "experience" as const,
+      key: e.start,
+      title: e.company,
+      subtitle: e.role,
+      when: `${fmt(e.start)} – ${fmt(e.end)}`,
+      year: fmt(e.start),
+      description: e.description,
+      tech: e.tech,
+      estimated: Boolean(e.estimatedDate),
+   })),
+   // Projects appear by their end date.
+   ...data.projects.map((p) => ({
+      id: p.id,
+      kind: "project" as const,
+      key: p.date,
+      title: p.title,
+      subtitle: "Project",
+      when: `Finished ${fmt(p.date)}`,
+      year: fmt(p.date),
+      description: p.description,
+      tech: p.tech,
+      estimated: Boolean(p.estimatedDate),
+      web: p.web,
+      repo: p.repo,
+      image: imageFor(p.image),
+   })),
+].sort((a, b) => a.key.localeCompare(b.key));
+
+const points = events.map((e) => ({ id: e.id, kind: e.kind, year: e.year, title: e.title }));
+---
+
+<section class="timeline" id="timeline" style={`--steps:${events.length}`} aria-label="Career timeline">
+   <div class="timeline__stage" data-stage>
+      <svg class="oval" data-oval aria-hidden="true">
+         <path class="oval__track" data-track></path>
+         <path class="oval__progress" data-progress></path>
+         <g data-points></g>
+         <circle class="oval__marker" r="4" data-marker></circle>
+      </svg>
+
+      <!-- The evolving figure walks on the oval line itself -->
+      <div class="walker" data-walker aria-hidden="true">
+         <Evolution />
+      </div>
+
+      <p class="legend" aria-hidden="true">
+         <span><i class="legend__dot legend__dot--exp"></i>Experience</span>
+         <span><i class="legend__dot"></i>Project</span>
+         <span class="legend__keys">← → to travel in time</span>
+      </p>
+
+      <div class="timeline__center">
+         <div class="cards" aria-live="polite">
+            {
+               events.map((e, i) => (
+                  <article class={`card card--${e.kind}`} data-card={i} data-id={e.id} hidden={i !== 0}>
+                     <p class="card__meta">
+                        <span class="card__kind">{e.kind === "project" ? "Project" : "Experience"}</span>
+                        <span>
+                           {e.when}
+                           {e.estimated && <span title="Approximate date"> ≈</span>}
+                        </span>
+                     </p>
+                     <div class="card__body">
+                        {e.image && <Image src={e.image} alt="" class="card__img" width={240} loading="eager" />}
+                        <div>
+                           <h3 class="card__title">{e.title}</h3>
+                           {e.kind === "experience" && <p class="card__subtitle">{e.subtitle}</p>}
+                           <p class="card__desc">{e.description}</p>
+                        </div>
+                     </div>
+                     {(e.tech.length > 0 || e.web || e.repo) && (
+                        <div class="card__foot">
+                           {e.tech.map((t) => <span class="chip">{t}</span>)}
+                           {e.web && (
+                              <a href={e.web} target="_blank" rel="noreferrer" class="card__link">
+                                 Web ↗
+                              </a>
+                           )}
+                           {e.repo && (
+                              <a href={e.repo} target="_blank" rel="noreferrer" class="card__link">
+                                 Repo ↗
+                              </a>
+                           )}
+                        </div>
+                     )}
+                  </article>
+               ))
+            }
+         </div>
+
+      </div>
+   </div>
+   <script type="application/json" id="timeline-points" set:html={JSON.stringify(points)} />
+</section>
+
+<script>
+   import { initTimeline } from "../scripts/timeline";
+   initTimeline();
+</script>
+
+<style>
+   .timeline {
+      position: relative;
+      /* scroll distance per point in time (more = the figure travels slower) */
+      height: calc(var(--steps) * 75vh + 100vh);
+   }
+   .timeline__stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
+   }
+   .oval {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+   }
+   .oval__track {
+      fill: none;
+      stroke: var(--line);
+      stroke-width: 2;
+      stroke-dasharray: 2 7;
+      stroke-linecap: round;
+   }
+   .oval__progress {
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+   }
+   .oval__marker {
+      fill: var(--accent);
+      stroke: var(--paper);
+      stroke-width: 3;
+   }
+   .oval :global(.pt) {
+      cursor: pointer;
+   }
+   .oval :global(.pt circle) {
+      fill: var(--paper);
+      stroke: var(--ink);
+      stroke-width: 2;
+      transition: r 0.2s;
+   }
+   .oval :global(.pt--project circle) {
+      fill: var(--ink);
+   }
+   .oval :global(.pt text) {
+      font-family: var(--mono);
+      font-size: 11px;
+      fill: var(--muted);
+   }
+   .oval :global(.pt.is-active text) {
+      fill: var(--ink);
+      font-weight: 500;
+   }
+   .oval :global(.pt.is-active circle) {
+      stroke: var(--accent);
+   }
+
+   .timeline__center {
+      position: absolute;
+      left: 50%;
+      top: calc(50% + var(--header-h) / 2);
+      transform: translate(-50%, -50%);
+      width: min(440px, 86vw);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+   }
+   .cards {
+      display: grid;
+      width: 100%;
+   }
+   .card {
+      grid-area: 1 / 1;
+      align-self: end;
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+      border-radius: 14px;
+      padding: 0.9rem 1rem;
+      box-shadow: 4px 4px 0 var(--ink);
+   }
+   .card--project {
+      box-shadow: 4px 4px 0 var(--accent);
+   }
+   .card[hidden] {
+      display: block;
+      visibility: hidden;
+   }
+   .card__meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin: 0 0 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+   }
+   .card__kind {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+   }
+   .card--project .card__kind {
+      color: var(--accent);
+   }
+   .card__body {
+      display: flex;
+      gap: 0.8rem;
+      align-items: flex-start;
+   }
+   .card__img {
+      width: 88px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+   }
+   .card__title {
+      margin: 0;
+      font-size: 1.15rem;
+      line-height: 1.2;
+   }
+   .card__subtitle {
+      margin: 0.1rem 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+   }
+   .card__desc {
+      margin: 0.35rem 0 0;
+      font-size: 0.88rem;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+   }
+   .card__foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.3rem;
+      margin-top: 0.6rem;
+   }
+   .card__link {
+      margin-left: auto;
+      font-size: 0.82rem;
+      font-weight: 500;
+      text-underline-offset: 3px;
+   }
+   .card__link + .card__link {
+      margin-left: 0.4rem;
+   }
+
+   .walker {
+      position: absolute;
+      left: 0;
+      top: 0;
+      /* 405 units of the tallest silhouette */
+      --evo-h: clamp(100px, 15vh, 150px);
+      width: var(--evo-h);
+      height: var(--evo-h);
+      pointer-events: none;
+      z-index: 2;
+      will-change: transform;
+   }
+   .legend {
+      position: absolute;
+      left: clamp(1rem, 4vw, 2.5rem);
+      bottom: 1rem;
+      margin: 0;
+      display: flex;
+      gap: 1rem;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+   }
+   .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+   }
+   .legend__dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 1.5px solid var(--ink);
+   }
+   .legend__dot--exp {
+      background: var(--paper);
+   }
+   @media (hover: none) {
+      .legend__keys {
+         display: none !important;
+      }
+   }
+
+   @media (max-height: 700px) {
+      .card__img {
+         display: none;
+      }
+      .card__desc {
+         -webkit-line-clamp: 3;
+      }
+   }
+</style>
