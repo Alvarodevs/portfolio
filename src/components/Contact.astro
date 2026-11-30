@@ -21,7 +21,7 @@ const videoEnabled =
             <span>+34 646 194 675</span>
          </a>
          <a
-            class="contact__call"
+            class="contact__icon"
             href="https://wa.me/34646194675"
             target="_blank"
             rel="noreferrer"
@@ -34,7 +34,6 @@ const videoEnabled =
                   class="fill"
                ></path>
             </svg>
-            <span>WhatsApp</span>
          </a>
       </div>
    </div>
@@ -189,6 +188,26 @@ const videoEnabled =
       stroke-linejoin: round;
       stroke-linecap: round;
    }
+   /* icon-only link, same look as the GitHub / LinkedIn icons in the header */
+   .contact__icon {
+      display: inline-flex;
+      padding: 0.25rem;
+      border-radius: 6px;
+      color: var(--ink);
+   }
+   .contact__icon:hover {
+      color: var(--accent);
+   }
+   .contact__icon svg {
+      width: clamp(26px, 2.6vw, 36px);
+      height: clamp(26px, 2.6vw, 36px);
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+   }
+   .contact__icon svg .fill,
    .contact__call svg .fill {
       fill: currentColor;
       stroke: none;
