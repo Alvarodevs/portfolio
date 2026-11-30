@@ -99,20 +99,27 @@ export function initTimeline() {
       if (!svgEl) return;
       const sit = fig.dataset.mode === "sit";
       gsap.set(svgEl, { transformOrigin: "50% 100%" });
+      // body bob: up on each step
       walk.to(
          svgEl,
          {
-            keyframes: {
-               yPercent: sit ? [0, -0.6, 0, -0.6, 0] : [0, -3.2, 0, -3.2, 0],
-               rotation: sit ? [0, 0, 0, 0, 0] : [-1.5, 1.5, -1.5, 1.5, -1.5],
-               scaleY: sit ? [1, 1, 1, 1, 1] : [0.985, 1.01, 0.985, 1.01, 0.985],
-               ease: "sine.inOut",
-            },
+            keyframes: { yPercent: sit ? [0, -0.6, 0, -0.6, 0] : [0, -2, 0, -2, 0], ease: "sine.inOut" },
             duration: 1,
             ease: "none",
          },
          0,
       );
+      // arms and legs swing around their joints, opposite pairs half a cycle apart
+      fig.querySelectorAll<SVGGElement>(".limb").forEach((limb) => {
+         const amp = Number(limb.dataset.amp);
+         const sign = limb.dataset.phase === "0.5" ? -1 : 1;
+         gsap.set(limb, { svgOrigin: limb.dataset.pivot });
+         walk.to(
+            limb,
+            { keyframes: { rotation: [amp * sign, -amp * sign, amp * sign], ease: "sine.inOut" }, duration: 1, ease: "none" },
+            0,
+         );
+      });
    });
    walk.totalTime(0.25);
 

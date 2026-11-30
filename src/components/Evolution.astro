@@ -1,26 +1,49 @@
 ---
 /**
- * Evolution silhouettes (src/assets/evolution, in order). They are single-path SVGs,
- * so GSAP gives them a walking feel (step bob + sway) instead of moving limbs.
+ * Evolution silhouettes (src/assets/evolution, in order). Each single-path SVG is split into
+ * body + limbs using clip paths (see src/data/evolutionRigs.ts) so GSAP can swing arms and legs.
  * All figures share one scale: 405 viewBox units = --evo-h, so their relative sizes are kept.
  */
+import { rigs, type Pt } from "../data/evolutionRigs";
+
 const files = import.meta.glob<string>("../assets/evolution/*.svg", { query: "?raw", import: "default", eager: true });
 const REF = 405;
+
+const poly = (pts: Pt[]) => `M${pts.map(([x, y]) => `${x} ${y}`).join("L")}Z`;
 
 const figures = Object.entries(files)
    .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
    .map(([path, raw], i) => {
-      const [, , , vbH] = (raw.match(/viewBox="([^"]+)"/)?.[1] ?? "0 0 100 100").split(/\s+/).map(Number);
-      const svg = raw
-         .replace(/\s(width|height)="[^"]*"/g, "")
-         .replace(/fill="#000"/g, 'fill="currentColor"')
-         .replace("<svg", '<svg aria-hidden="true" focusable="false"');
+      const name = path.split("/").pop()!.replace(".svg", "");
+      const viewBox = raw.match(/viewBox="([^"]+)"/)?.[1] ?? "0 0 100 100";
+      const [, , vbW, vbH] = viewBox.split(/\s+/).map(Number);
+      const d = raw.match(/\sd="([^"]+)"/)?.[1] ?? "";
+      const limbs = rigs[name] ?? [];
+      const id = `evo${i}`;
+      let defs = "";
+      let parts = "";
+      if (limbs.length) {
+         // Body: everything except the limbs' cut areas (even-odd hole punching).
+         const holes = limbs.flatMap((l) => l.cut.map(poly)).join("");
+         defs += `<clipPath id="${id}-body"><path clip-rule="evenodd" d="M-50 -50H${vbW + 50}V${vbH + 50}H-50Z${holes}"/></clipPath>`;
+         parts += `<path d="${d}" clip-path="url(#${id}-body)"/>`;
+         limbs.forEach((l, j) => {
+            // push edges that sit on the viewBox border outwards so the swinging limb isn't cut
+            const grow = (c: Pt[]): Pt[] =>
+               c.map(([x, y]) => [x <= 0 ? -80 : x >= vbW ? vbW + 80 : x, y >= vbH ? vbH + 80 : y]);
+            defs += `<clipPath id="${id}-l${j}">${l.clip.map((c) => `<path d="${poly(grow(c))}"/>`).join("")}</clipPath>`;
+            parts += `<g class="limb" data-pivot="${l.pivot.join(" ")}" data-amp="${l.amp}" data-phase="${l.phase}"><path d="${d}" clip-path="url(#${id}-l${j})"/></g>`;
+         });
+      } else {
+         parts = `<path d="${d}"/>`;
+      }
+      const svg = `<svg viewBox="${viewBox}" aria-hidden="true" focusable="false" fill="currentColor" fill-rule="evenodd"><defs>${defs}</defs>${parts}</svg>`;
       return {
          i,
          svg,
          scale: vbH / REF,
-         // the last one sits on an office chair: it rolls instead of walking
-         mode: /portatil/.test(path) ? "sit" : "walk",
+         // the last one sits at a desk on an office chair: it rolls instead of walking
+         mode: limbs.length ? "walk" : "sit",
       };
    });
 ---
