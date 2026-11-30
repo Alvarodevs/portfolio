@@ -70,8 +70,13 @@ const points = events.map((e) => ({ id: e.id, kind: e.kind, year: e.year, title:
          <path class="oval__track" data-track></path>
          <path class="oval__progress" data-progress></path>
          <g data-points></g>
-         <circle class="oval__marker" r="9" data-marker></circle>
+         <circle class="oval__marker" r="4" data-marker></circle>
       </svg>
+
+      <!-- The evolving figure walks on the oval line itself -->
+      <div class="walker" data-walker aria-hidden="true">
+         <Evolution />
+      </div>
 
       <p class="legend" aria-hidden="true">
          <span><i class="legend__dot legend__dot--exp"></i>Experience</span>
@@ -119,16 +124,6 @@ const points = events.map((e) => ({ id: e.id, kind: e.kind, year: e.year, title:
             }
          </div>
 
-         <div class="walker">
-            <Evolution />
-            <div class="ground" aria-hidden="true"><span data-ground></span></div>
-         </div>
-
-         <div class="controls">
-            <button type="button" class="ctrl" data-prev aria-label="Previous point in time">←</button>
-            <span class="controls__count"><span data-count>1</span> / {events.length}</span>
-            <button type="button" class="ctrl" data-next aria-label="Next point in time">→</button>
-         </div>
       </div>
    </div>
    <script type="application/json" id="timeline-points" set:html={JSON.stringify(points)} />
@@ -298,55 +293,19 @@ const points = events.map((e) => ({ id: e.id, kind: e.kind, year: e.year, title:
    }
 
    .walker {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      --fig-size: clamp(100px, min(20vh, 34vw), 180px);
-   }
-   .ground {
-      width: 220px;
-      height: 2px;
-      /* feet sit 8/160 of the figure width above the svg bottom */
-      margin-top: calc(var(--fig-size) * -0.05 - 1px);
-      overflow: hidden;
-      position: relative;
-      order: 0;
-   }
-   .ground span {
       position: absolute;
-      inset: 0 -40px;
-      background: repeating-linear-gradient(90deg, var(--ink) 0 14px, transparent 14px 26px);
-      mask: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
+      left: 0;
+      top: 0;
+      width: var(--fig-size);
+      --fig-size: clamp(56px, 8.5vh, 84px);
+      pointer-events: none;
+      z-index: 2;
+      will-change: transform;
    }
-   .walker :global(.evolution__label) {
-      order: 2;
-      margin-top: 0.5rem;
+   .walker :global(.evolution__svg) {
+      display: block;
+      width: 100%;
    }
-   .walker :global(.evolution) {
-      display: contents;
-   }
-
-   .controls {
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      color: var(--muted);
-   }
-   .ctrl {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1.5px solid var(--ink);
-      background: var(--paper);
-      cursor: pointer;
-   }
-   .ctrl:hover {
-      background: var(--ink);
-      color: var(--paper);
-   }
-
    .legend {
       position: absolute;
       left: clamp(1rem, 4vw, 2.5rem);

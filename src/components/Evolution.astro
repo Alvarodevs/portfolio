@@ -130,8 +130,6 @@ const figures = stages.map((s, i) => {
          ))
       }
    </svg>
-   <p class="evolution__label"><span data-evolution-label>{stages[0].name}</span></p>
-   <script type="application/json" id="evolution-stages" set:html={JSON.stringify(stages.map((s) => s.name))} />
 </div>
 
 <style>
@@ -164,13 +162,5 @@ const figures = stages.map((s, i) => {
    }
    .evolution__svg :global(.laptop__screen) {
       stroke: var(--accent);
-   }
-   .evolution__label {
-      margin: 0.25rem 0 0;
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
    }
 </style>

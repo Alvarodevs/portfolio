@@ -8,8 +8,10 @@ type Point = { id: string; kind: "project" | "experience"; year: string; title: 
 const SVGNS = "http://www.w3.org/2000/svg";
 /** Share of the oval used by the timeline; the rest is a gap so the loop's start and end don't touch. */
 const ARC = 0.9;
-/** Walking steps (full cycles) over the whole timeline. */
-const STEPS = 36;
+/** Length of one walk cycle, relative to the figure's width. */
+const STRIDE = 0.9;
+/** The right end of the oval (where the line is vertical): past it, the figure walks on the inside. */
+const FLIP_AT = 0.5 / ARC;
 
 export function initTimeline() {
    const section = document.getElementById("timeline");
@@ -24,10 +26,7 @@ export function initTimeline() {
    const marker = section.querySelector<SVGCircleElement>("[data-marker]")!;
    const pointsLayer = section.querySelector<SVGGElement>("[data-points]")!;
    const cards = [...section.querySelectorAll<HTMLElement>("[data-card]")];
-   const count = section.querySelector<HTMLElement>("[data-count]")!;
-   const ground = section.querySelector<HTMLElement>("[data-ground]")!;
-   const label = section.querySelector<HTMLElement>("[data-evolution-label]");
-   const stageNames: string[] = JSON.parse(document.getElementById("evolution-stages")?.textContent || "[]");
+   const walker = section.querySelector<HTMLElement>("[data-walker]")!;
    const figures = [...section.querySelectorAll<SVGGElement>(".fig")];
    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -44,7 +43,8 @@ export function initTimeline() {
       const cy = header + (h - header) / 2;
       // Leave room for the year labels on narrow screens.
       const rx = w < 640 ? w / 2 - 58 : Math.min(w * 0.45, 640);
-      const ry = Math.min((h - header) * 0.42, w < 640 ? 420 : 330);
+      // Leave room above the top arc for the figure walking on the outside.
+      const ry = Math.min((h - header) * 0.36, w < 640 ? 400 : 320);
 
       // Start at the left (9 o'clock) and travel clockwise over the top.
       const samples = 240;
@@ -133,7 +133,6 @@ export function initTimeline() {
       gsap.to(figures[stage], { opacity: 0, duration: 0.35, overwrite: true });
       gsap.fromTo(figures[next], { opacity: 0 }, { opacity: 1, duration: 0.45, overwrite: true });
       stage = next;
-      if (label && stageNames[next]) label.textContent = stageNames[next];
    }
 
    function stepWalk(delta: number) {
@@ -143,12 +142,44 @@ export function initTimeline() {
          facing = dir;
          gsap.to(evoSvg, { scaleX: dir, duration: 0.25, transformOrigin: "50% 50%" });
       }
-      walkTime += Math.abs(delta) * STEPS;
+      // One walk cycle per stride actually travelled along the oval.
+      walkTime += (Math.abs(delta) * length) / (walker.offsetWidth * STRIDE || 60);
       if (reduceMotion) return;
       gsap.to(walk, { totalTime: walkTime, duration: 0.35, ease: "power1.out", overwrite: true });
-      // Ground dashes slide the opposite way to sell the walk (pattern repeats every 26px).
-      const gx = Number(gsap.getProperty(ground, "x")) - delta * STEPS * 26;
-      gsap.set(ground, { x: gx % 26 });
+   }
+
+   /* ---------- Figure on the line ---------- */
+   // side 1 = standing on the outside of the oval, -1 = on the inside (mirrored across the line).
+   const pose = { side: 1 };
+   let sideTarget = 1;
+
+   function placeWalker(p: number) {
+      if (!length) return;
+      const at = p * length;
+      const pos = track.getPointAtLength(at);
+      const a = track.getPointAtLength(Math.max(0, at - 1));
+      const b = track.getPointAtLength(Math.min(length, at + 1));
+      const angle = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
+      const w = walker.offsetWidth;
+      const h = (w * 220) / 160;
+      const footY = (h * 212) / 220;
+      walker.style.transformOrigin = `${w / 2}px ${footY}px`;
+      walker.style.transform =
+         `translate(${pos.x - w / 2}px, ${pos.y - footY - 2}px) rotate(${angle}deg) scaleY(${pose.side})`;
+   }
+
+   function updateSide(p: number) {
+      const target = p < FLIP_AT ? 1 : -1;
+      if (target === sideTarget) return;
+      sideTarget = target;
+      // Swing over the line to the other side.
+      gsap.to(pose, {
+         side: target,
+         duration: reduceMotion ? 0 : 0.6,
+         ease: "power2.inOut",
+         overwrite: true,
+         onUpdate: () => placeWalker(state.p),
+      });
    }
 
    /* ---------- Progress / active point ---------- */
@@ -164,6 +195,8 @@ export function initTimeline() {
          marker.setAttribute("cy", `${pos.y}`);
          progress.style.strokeDashoffset = `${length * (1 - p)}`;
       }
+      updateSide(p);
+      placeWalker(p);
       stepWalk(p - lastP);
       lastP = p;
 
@@ -184,7 +217,6 @@ export function initTimeline() {
             g.classList.toggle("is-active", i === idx);
             g.querySelector("circle")?.setAttribute("r", i === idx ? "8" : "6");
          });
-         count.textContent = String(idx + 1);
          active = idx;
       }
       setStage(Math.min(figures.length - 1, Math.floor(p * figures.length)));
@@ -199,15 +231,13 @@ export function initTimeline() {
       },
    });
 
-   /* ---------- Navigation: buttons, arrow keys, clicking points ---------- */
+   /* ---------- Navigation: arrow keys and clicking points ---------- */
    function goTo(i: number) {
       const target = Math.max(0, Math.min(n - 1, i));
       const y = st.start + frac(target) * (st.end - st.start);
       window.scrollTo({ top: y, behavior: reduceMotion ? "auto" : "smooth" });
    }
    const current = () => Math.round(st.progress * (n - 1));
-   section.querySelector("[data-prev]")?.addEventListener("click", () => goTo(current() - 1));
-   section.querySelector("[data-next]")?.addEventListener("click", () => goTo(current() + 1));
 
    window.addEventListener("keydown", (e) => {
       if (e.defaultPrevented || e.altKey || e.metaKey || e.ctrlKey) return;
@@ -232,8 +262,8 @@ export function initTimeline() {
       }, 150);
    });
 
-   layout();
    state.p = st.progress;
    lastP = state.p;
-   render(true);
+   sideTarget = pose.side = state.p < FLIP_AT ? 1 : -1;
+   layout();
 }
