@@ -23,7 +23,7 @@
    color: var(--muted);
 }
 .site-header__name {
-   margin: 0.1rem 0 0.25rem;
+   margin: 0 0 0.3rem;
    font-size: clamp(1.45rem, 3.6vw, 2.6rem);
    line-height: 1;
    letter-spacing: -0.03em;
@@ -43,8 +43,9 @@
    font-size: 0.92rem;
 }
 .site-header__icon svg {
-   width: 22px;
-   height: 22px;
+   /* almost as tall as the name */
+   width: clamp(26px, 2.6vw, 36px);
+   height: clamp(26px, 2.6vw, 36px);
    fill: currentColor;
 }
 .site-header__icon svg.is-stroke,

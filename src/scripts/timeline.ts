@@ -44,7 +44,7 @@ export function initTimeline() {
       // Leave room for the year labels on narrow screens.
       const rx = w < 640 ? w / 2 - 58 : Math.min(w * 0.45, 640);
       // Leave room above the top arc for the figure walking on the outside.
-      const ry = Math.min((h - header) * 0.36, w < 640 ? 400 : 320);
+      const ry = Math.min((h - header) * 0.32, w < 640 ? 380 : 300);
 
       // Start at the left (9 o'clock) and travel clockwise over the top.
       const samples = 240;
@@ -92,41 +92,34 @@ export function initTimeline() {
    }
 
    /* ---------- Walking figures ---------- */
+   // One cycle = two steps: the body bobs up on each step and sways slightly around the feet.
    const walk = gsap.timeline({ paused: true, repeat: -1 });
    figures.forEach((fig) => {
-      const legAmp = Number(fig.dataset.legAmp);
-      const armAmp = Number(fig.dataset.armAmp);
-      const knee = Number(fig.dataset.knee);
-      const armRest = Number(fig.dataset.armRest);
-      const laptop = fig.dataset.laptop === "1";
-      const q = (s: string) => fig.querySelector(s);
-      const b = -knee / 2;
-      const A = legAmp;
-      const swing = knee + A * 1.4;
-      const foreRest = laptop ? -78 : -12;
-
-      gsap.set(fig.querySelectorAll(".thigh,.shin,.arm,.fore"), { svgOrigin: "0 0" });
-      gsap.set(q(".fore--f"), { rotation: foreRest });
-      gsap.set(q(".fore--b"), { rotation: foreRest });
-
-      const kf = (el: Element | null, values: number[]) =>
-         walk.to(el, { keyframes: { rotation: values, ease: "sine.inOut" }, duration: 1, ease: "none" }, 0);
-
-      // Phases: 0 → 0.25 → 0.5 → 0.75 → 1
-      kf(q(".thigh--f"), [b - A, b, b + A, b, b - A]);
-      kf(q(".thigh--b"), [b + A, b, b - A, b, b + A]);
-      kf(q(".shin--f"), [knee, knee + 4, knee + 8, swing, knee]);
-      kf(q(".shin--b"), [knee + 8, swing, knee, knee + 4, knee + 8]);
-      kf(q(".arm--f"), [armRest + armAmp, armRest, armRest - armAmp, armRest, armRest + armAmp]);
-      kf(q(".arm--b"), [armRest - armAmp, armRest, armRest + armAmp, armRest, armRest - armAmp]);
-      walk.to(q(".fig__body"), { keyframes: { y: [0, -2, 0, -2, 0], ease: "sine.inOut" }, duration: 1, ease: "none" }, 0);
+      const svgEl = fig.querySelector("svg");
+      if (!svgEl) return;
+      const sit = fig.dataset.mode === "sit";
+      gsap.set(svgEl, { transformOrigin: "50% 100%" });
+      walk.to(
+         svgEl,
+         {
+            keyframes: {
+               yPercent: sit ? [0, -0.6, 0, -0.6, 0] : [0, -3.2, 0, -3.2, 0],
+               rotation: sit ? [0, 0, 0, 0, 0] : [-1.5, 1.5, -1.5, 1.5, -1.5],
+               scaleY: sit ? [1, 1, 1, 1, 1] : [0.985, 1.01, 0.985, 1.01, 0.985],
+               ease: "sine.inOut",
+            },
+            duration: 1,
+            ease: "none",
+         },
+         0,
+      );
    });
    walk.totalTime(0.25);
 
    let walkTime = 0.25;
    let facing = 1;
    let stage = 0;
-   const evoSvg = section.querySelector<SVGSVGElement>(".evolution__svg");
+   const evoSvg = section.querySelector<HTMLElement>(".evolution__flip");
 
    function setStage(next: number) {
       if (next === stage) return;
@@ -161,11 +154,10 @@ export function initTimeline() {
       const b = track.getPointAtLength(Math.min(length, at + 1));
       const angle = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
       const w = walker.offsetWidth;
-      const h = (w * 220) / 160;
-      const footY = (h * 212) / 220;
+      const footY = walker.offsetHeight;
       walker.style.transformOrigin = `${w / 2}px ${footY}px`;
       walker.style.transform =
-         `translate(${pos.x - w / 2}px, ${pos.y - footY - 2}px) rotate(${angle}deg) scaleY(${pose.side})`;
+         `translate(${pos.x - w / 2}px, ${pos.y - footY - 1}px) rotate(${angle}deg) scaleY(${pose.side})`;
    }
 
    function updateSide(p: number) {

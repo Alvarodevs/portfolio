@@ -296,15 +296,13 @@ const points = events.map((e) => ({ id: e.id, kind: e.kind, year: e.year, title:
       position: absolute;
       left: 0;
       top: 0;
-      width: var(--fig-size);
-      --fig-size: clamp(56px, 8.5vh, 84px);
+      /* 405 units of the tallest silhouette */
+      --evo-h: clamp(100px, 15vh, 150px);
+      width: var(--evo-h);
+      height: var(--evo-h);
       pointer-events: none;
       z-index: 2;
       will-change: transform;
-   }
-   .walker :global(.evolution__svg) {
-      display: block;
-      width: 100%;
    }
    .legend {
       position: absolute;

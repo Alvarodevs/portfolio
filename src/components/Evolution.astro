@@ -1,166 +1,64 @@
 ---
 /**
- * Six original silhouettes, from a crouched hominid to a modern human with a laptop.
- * Each figure is a small rig (thighs, shins, arms, forearms) whose joints sit at the
- * local origin of their own <g>, so GSAP can rotate them around 0,0 to make them walk.
- * The rig numbers are exported to the client through data-* attributes.
+ * Evolution silhouettes (src/assets/evolution, in order). They are single-path SVGs,
+ * so GSAP gives them a walking feel (step bob + sway) instead of moving limbs.
+ * All figures share one scale: 405 viewBox units = --evo-h, so their relative sizes are kept.
  */
-const GROUND = 212;
-const CX = 80;
+const files = import.meta.glob<string>("../assets/evolution/*.svg", { query: "?raw", import: "default", eager: true });
+const REF = 405;
 
-type Stage = {
-   name: string;
-   thigh: number;
-   shin: number;
-   torso: number;
-   lean: number; // degrees from vertical, leaning forward (to the right)
-   head: number;
-   upperArm: number;
-   forearm: number;
-   armRest: number; // negative = forward
-   w: number; // limb thickness
-   legAmp: number;
-   armAmp: number;
-   knee: number;
-   snout: boolean;
-   laptop?: boolean;
-};
-
-const stages: Stage[] = [
-   { name: "Early hominid", thigh: 26, shin: 26, torso: 46, lean: 62, head: 11, upperArm: 34, forearm: 34, armRest: -16, w: 15, legAmp: 22, armAmp: 24, knee: 26, snout: true },
-   { name: "Australopithecus", thigh: 30, shin: 30, torso: 52, lean: 47, head: 11, upperArm: 33, forearm: 32, armRest: -10, w: 14, legAmp: 22, armAmp: 20, knee: 20, snout: true },
-   { name: "Homo habilis", thigh: 34, shin: 33, torso: 57, lean: 32, head: 11.5, upperArm: 32, forearm: 30, armRest: -6, w: 13.5, legAmp: 24, armAmp: 18, knee: 14, snout: true },
-   { name: "Homo erectus", thigh: 39, shin: 37, torso: 61, lean: 18, head: 12, upperArm: 31, forearm: 29, armRest: -4, w: 13, legAmp: 25, armAmp: 18, knee: 10, snout: false },
-   { name: "Homo sapiens", thigh: 44, shin: 42, torso: 64, lean: 6, head: 12, upperArm: 31, forearm: 29, armRest: -2, w: 12, legAmp: 26, armAmp: 20, knee: 6, snout: false },
-   { name: "Homo developer", thigh: 47, shin: 45, torso: 66, lean: 0, head: 12.5, upperArm: 30, forearm: 27, armRest: -14, w: 12, legAmp: 22, armAmp: 0, knee: 4, snout: false, laptop: true },
-];
-
-const rad = (d: number) => (d * Math.PI) / 180;
-
-const figures = stages.map((s, i) => {
-   const legLen = s.thigh + s.shin;
-   const hipY = GROUND - legLen * Math.cos(rad(s.knee / 2)) - s.w * 0.25;
-   const hipX = CX - (Math.sin(rad(s.lean)) * s.torso) / 2 + 4;
-   const sx = hipX + Math.sin(rad(s.lean)) * s.torso;
-   const sy = hipY - Math.cos(rad(s.lean)) * s.torso;
-   const headAngle = rad(Math.min(s.lean * 1.15, 80));
-   const neck = s.head + 3;
-   const hx = sx + Math.sin(headAngle) * neck;
-   const hy = sy - Math.cos(headAngle) * neck;
-   return { ...s, i, hipX, hipY, sx, sy, hx, hy };
-});
+const figures = Object.entries(files)
+   .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
+   .map(([path, raw], i) => {
+      const [, , , vbH] = (raw.match(/viewBox="([^"]+)"/)?.[1] ?? "0 0 100 100").split(/\s+/).map(Number);
+      const svg = raw
+         .replace(/\s(width|height)="[^"]*"/g, "")
+         .replace(/fill="#000"/g, 'fill="currentColor"')
+         .replace("<svg", '<svg aria-hidden="true" focusable="false"');
+      return {
+         i,
+         svg,
+         scale: vbH / REF,
+         // the last one sits on an office chair: it rolls instead of walking
+         mode: /portatil/.test(path) ? "sit" : "walk",
+      };
+   });
 ---
 
 <div class="evolution" aria-hidden="true">
-   <svg viewBox="0 0 160 220" class="evolution__svg">
+   <div class="evolution__flip">
       {
          figures.map((f) => (
-            <g
+            <div
                class="fig"
                data-stage={f.i}
-               data-leg-amp={f.legAmp}
-               data-arm-amp={f.armAmp}
-               data-knee={f.knee}
-               data-arm-rest={f.armRest}
-               data-laptop={f.laptop ? "1" : "0"}
-               style={f.i === 0 ? "" : "opacity:0"}
-            >
-               <g class="fig__body">
-                  {/* back arm */}
-                  <g transform={`translate(${f.sx} ${f.sy})`} class="fig__back">
-                     <g class="arm arm--b">
-                        <line x1="0" y1="0" x2="0" y2={f.upperArm} stroke-width={f.w * 0.62} />
-                        <g transform={`translate(0 ${f.upperArm})`}>
-                           <g class="fore fore--b">
-                              <line x1="0" y1="0" x2="0" y2={f.forearm} stroke-width={f.w * 0.5} />
-                           </g>
-                        </g>
-                     </g>
-                  </g>
-                  {/* back leg */}
-                  <g transform={`translate(${f.hipX} ${f.hipY})`} class="fig__back">
-                     <g class="thigh thigh--b">
-                        <line x1="0" y1="0" x2="0" y2={f.thigh} stroke-width={f.w * 0.9} />
-                        <g transform={`translate(0 ${f.thigh})`}>
-                           <g class="shin shin--b">
-                              <line x1="0" y1="0" x2="0" y2={f.shin} stroke-width={f.w * 0.66} />
-                              <line x1="0" y1={f.shin} x2={f.w * 0.75} y2={f.shin} stroke-width={f.w * 0.5} />
-                           </g>
-                        </g>
-                     </g>
-                  </g>
-                  {/* torso + head */}
-                  <line x1={f.hipX} y1={f.hipY} x2={f.sx} y2={f.sy} stroke-width={f.w * 1.55} />
-                  <circle cx={f.hx} cy={f.hy} r={f.head} />
-                  {f.snout && <ellipse cx={f.hx + f.head * 0.75} cy={f.hy + f.head * 0.35} rx={f.head * 0.6} ry={f.head * 0.5} />}
-                  {/* front leg */}
-                  <g transform={`translate(${f.hipX} ${f.hipY})`}>
-                     <g class="thigh thigh--f">
-                        <line x1="0" y1="0" x2="0" y2={f.thigh} stroke-width={f.w * 0.9} />
-                        <g transform={`translate(0 ${f.thigh})`}>
-                           <g class="shin shin--f">
-                              <line x1="0" y1="0" x2="0" y2={f.shin} stroke-width={f.w * 0.66} />
-                              <line x1="0" y1={f.shin} x2={f.w * 0.75} y2={f.shin} stroke-width={f.w * 0.5} />
-                           </g>
-                        </g>
-                     </g>
-                  </g>
-                  {/* front arm */}
-                  <g transform={`translate(${f.sx} ${f.sy})`}>
-                     <g class="arm arm--f">
-                        <line x1="0" y1="0" x2="0" y2={f.upperArm} stroke-width={f.w * 0.62} />
-                        <g transform={`translate(0 ${f.upperArm})`}>
-                           <g class="fore fore--f">
-                              <line x1="0" y1="0" x2="0" y2={f.forearm} stroke-width={f.w * 0.5} />
-                              {f.laptop && (
-                                 <g class="laptop" transform={`translate(0 ${f.forearm}) rotate(90)`}>
-                                    {/* drawn in forearm space: rotate back so it sits level in front of the body */}
-                                    <rect x="-6" y="-1.5" width="30" height="4" rx="1.5" class="laptop__base" />
-                                    <g transform="translate(-5 -1) rotate(-112)">
-                                       <rect x="0" y="-2" width="24" height="4" rx="1.5" class="laptop__base" />
-                                    </g>
-                                 </g>
-                              )}
-                           </g>
-                        </g>
-                     </g>
-                  </g>
-               </g>
-            </g>
+               data-mode={f.mode}
+               style={`height: calc(var(--evo-h) * ${f.scale.toFixed(4)});${f.i === 0 ? "" : " opacity: 0;"}`}
+               set:html={f.svg}
+            />
          ))
       }
-   </svg>
+   </div>
 </div>
 
 <style>
-   .evolution {
+   .evolution,
+   .evolution__flip {
       position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      width: 100%;
+      height: 100%;
    }
-   .evolution__svg {
-      width: var(--fig-size, 150px);
-      height: auto;
-      overflow: visible;
+   .evolution__flip :global(.fig) {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
       color: var(--ink);
    }
-   .evolution__svg :global(line) {
-      stroke: currentColor;
-      stroke-linecap: round;
-   }
-   .evolution__svg :global(circle),
-   .evolution__svg :global(ellipse),
-   .evolution__svg :global(rect) {
-      fill: currentColor;
-   }
-   .evolution__svg :global(.fig__back) {
-      opacity: 0.55;
-   }
-   .evolution__svg :global(.laptop__base) {
-      fill: var(--accent);
-   }
-   .evolution__svg :global(.laptop__screen) {
-      stroke: var(--accent);
+   .evolution__flip :global(.fig svg) {
+      display: block;
+      height: 100%;
+      width: auto;
+      overflow: visible;
    }
 </style>
