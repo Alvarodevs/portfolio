@@ -43,19 +43,37 @@
    font-size: 0.92rem;
 }
 .site-header__icon svg {
-   width: 18px;
-   height: 18px;
+   width: 22px;
+   height: 22px;
    fill: currentColor;
 }
-.site-header__link:hover,
-.site-header__icon:hover span {
-   text-decoration: underline;
-   text-underline-offset: 4px;
+.site-header__icon svg.is-stroke,
+.btn__icon {
+   fill: none;
+   stroke: currentColor;
+   stroke-width: 1.8;
+   stroke-linecap: round;
+   stroke-linejoin: round;
+}
+.site-header__icon {
+   padding: 0.25rem;
+   border-radius: 6px;
+}
+.site-header__icon:hover {
+   color: var(--accent);
+}
+.btn__icon {
+   width: 17px;
+   height: 17px;
+   stroke-width: 2.2;
 }
 
+
+/* "About me" hangs just below the header's bottom line */
 .about {
-   position: relative;
-   display: inline-block;
+   position: absolute;
+   top: calc(100% + 0.6rem);
+   left: clamp(1rem, 4vw, 2.5rem);
 }
 .about__btn {
    padding: 0.15rem 0.7rem;
@@ -119,11 +137,6 @@
    gap: 0.35rem;
 }
 
-@media (max-width: 860px) {
-   .site-header__icon span {
-      display: none;
-   }
-}
 @media (max-width: 600px) {
    .site-header {
       align-items: flex-start;
