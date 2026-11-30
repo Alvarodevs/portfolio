@@ -1,6 +1,6 @@
 ---
-// Same CV link the previous portfolio used.
-const CV_URL = "https://drive.google.com/file/d/1-vBG20_aj-J8Y2WAuSDZvZ1iJw88jnER/view?usp=sharing";
+// CV served from public/ (replace the PDF there to update it).
+const CV_URL = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/Alvaro_Garzon_CV.pdf`;
 ---
 
 <dialog class="cv" data-cv-dialog aria-labelledby="cv-title">
@@ -18,7 +18,7 @@ const CV_URL = "https://drive.google.com/file/d/1-vBG20_aj-J8Y2WAuSDZvZ1iJw88jnE
    <p class="cv__status" data-status role="status"></p>
    <div class="cv__actions">
       <button type="button" class="btn" data-restart>New deal</button>
-      <a class="btn btn--accent is-locked" data-download href={CV_URL} target="_blank" rel="noreferrer" aria-disabled="true">
+      <a class="btn btn--accent is-locked" data-download href={CV_URL} download="Alvaro_Garzon_CV.pdf" aria-disabled="true">
          Download CV
       </a>
    </div>
