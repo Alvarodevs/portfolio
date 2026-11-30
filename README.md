@@ -1,70 +1,51 @@
-# Getting Started with Create React App
+# Portfolio · Álvaro Garzón
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Personal portfolio built with [Astro](https://astro.build) and [GSAP](https://gsap.com).
 
-## Available Scripts
+- **Oval timeline**: scroll (or use ← / → keys, the arrow buttons, or click a point) to travel through projects and work experience.
+- **Evolution walker**: original SVG silhouettes, from early hominid to a developer with a laptop, walk forwards or backwards with the scroll.
+- **Contact form**: sends an email through EmailJS. Visitors can also record a video message (max 30 s) with their camera; the clip is uploaded to Cloudinary and its link is added to the email.
+- **CV download**: unlocked by clearing a tiny mahjong board in the header modal.
 
-In the project directory, you can run:
+## Content
 
-### `npm start`
+All projects and experience live in [`src/data/timeline.json`](src/data/timeline.json).
+Projects are ordered by their end date (`date`), experience by `start`. Entries with
+`"estimatedDate": true` have an approximate date and show a `≈` on their card.
+Project screenshots go in `src/assets/projects/` and are referenced by file name.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Development
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```bash
+npm install
+npm run dev       # http://localhost:4321/portfolio/
+npm run build     # static site in dist/
+```
 
-### `npm test`
+## Environment
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Copy `.env.example` to `.env` and fill in the EmailJS keys (same names as the old React app):
 
-### `npm run build`
+```
+REACT_APP_SERVICE_ID=
+REACT_APP_TEMPLATE_ID=
+REACT_APP_PUBLIC_KEY=
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Video messages are optional. They need a free Cloudinary account with an **unsigned upload preset**
+(Settings → Upload → Upload presets; set resource type to video and a max file size of ~10 MB):
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```
+PUBLIC_CLOUDINARY_CLOUD_NAME=
+PUBLIC_CLOUDINARY_UPLOAD_PRESET=
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Without them the video option is hidden in the production build (it still shows in `npm run dev`).
 
-### `npm run eject`
+## Deploy
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Same as before: GitHub Pages from the `gh-pages` branch.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```bash
+npm run deploy    # astro build + push dist/ to gh-pages (includes .nojekyll)
+```

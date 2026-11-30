@@ -1,0 +1,70 @@
+---
+const stack = ["HTML & CSS", "JavaScript", "TypeScript", "React", "Redux Toolkit", "React Query", "Zustand", "Vue", "Node", "Express", "Python", "Flask"];
+---
+
+<section class="hero" id="top">
+   <p class="hero__kicker">Full stack developer · San Fernando (Cádiz), Spain</p>
+   <h1 class="hero__title">Álvaro Garzón Delgado</h1>
+   <p class="hero__text">
+      Constancy, continuous learning, co-working, communicative and social skills are some of the points that
+      define me, all of them necessary for a successful development of any project.
+   </p>
+   <ul class="hero__stack" aria-label="Stack">
+      {stack.map((s) => <li class="chip">{s}</li>)}
+   </ul>
+   <div class="hero__links">
+      <a class="btn" href="https://github.com/Alvarodevs" target="_blank" rel="noreferrer">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/alvarodevs4you/" target="_blank" rel="noreferrer">LinkedIn</a>
+   </div>
+   <a href="#timeline" class="hero__scroll">Scroll to evolve <span aria-hidden="true">↓</span></a>
+</section>
+
+<style>
+   .hero {
+      min-height: 100svh;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: calc(var(--header-h) + 3rem) clamp(1rem, 5vw, 2rem) 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.1rem;
+   }
+   .hero__kicker {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+   }
+   .hero__title {
+      margin: 0;
+      font-size: clamp(2.4rem, 7vw, 4.6rem);
+      line-height: 1;
+      letter-spacing: -0.03em;
+   }
+   .hero__text {
+      margin: 0;
+      max-width: 40rem;
+      font-size: 1.1rem;
+      color: #3a3833;
+   }
+   .hero__stack {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+   }
+   .hero__links {
+      display: flex;
+      gap: 0.6rem;
+   }
+   .hero__scroll {
+      margin-top: 2rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      text-decoration: none;
+      color: var(--muted);
+   }
+</style>

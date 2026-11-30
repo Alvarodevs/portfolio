@@ -1,0 +1,121 @@
+{
+   "_note": "Generated from Alvaro_GD_resume_ENG.pdf. Projects are ordered by end date. Entries with \"estimatedDate\": true have a guessed date (the CV has no project dates) and should be checked.",
+   "experience": [
+      {
+         "id": "4geeks",
+         "company": "4Geeks Academy",
+         "role": "Education mentor",
+         "start": "2021-06",
+         "end": "2021-10",
+         "description": "Full Stack mentorships supporting alumni for JS, ReactJS, Python and Flask knowledge.",
+         "tech": ["JavaScript", "React", "Python", "Flask"]
+      },
+      {
+         "id": "oxygen",
+         "company": "Oxygen",
+         "role": "Full Stack developer",
+         "start": "2022-09",
+         "end": "2023-04",
+         "estimatedDate": true,
+         "description": "Full time developer on SCRUM methodology with weekly sprints, focused on JavaScript and ReactJS on the front end and Node/Express on the back end. Built the Hotel Miranda project: client site, hotel management dashboard and API.",
+         "tech": ["JavaScript", "React", "Node", "Express"]
+      },
+      {
+         "id": "nivimu",
+         "company": "Nivimu by Septeo group",
+         "role": "Frontend developer",
+         "start": "2023-04",
+         "end": "2026-09",
+         "description": "Full-time front end development with ReactJS, requests management with React Query, Emotion, Sass and CSS for styling. Creation and review of custom hooks, Redux and Zustand for state management.",
+         "tech": ["React", "React Query", "Redux", "Zustand", "Emotion", "Sass"]
+      },
+      {
+         "id": "nunegal",
+         "company": "Nunegal consulting by Zara",
+         "role": "Frontend developer",
+         "start": "2026-09",
+         "end": null,
+         "description": "Full-time AI driven front end development with VanillaJS, automated flows, CSS BEM styling. New collections and frontend tools management, request optimizations and tooling upgrades.",
+         "tech": ["JavaScript", "CSS / BEM", "AI tooling"]
+      }
+   ],
+   "projects": [
+      {
+         "id": "shop-template",
+         "title": "Shop template",
+         "date": "2022-07",
+         "estimatedDate": true,
+         "description": "Responsive e-commerce landing built during the Oxygen Academy MERN training.",
+         "image": "oxygenshop.png",
+         "web": "https://alvarodevs.github.io/fullstack-training/",
+         "repo": "https://github.com/Alvarodevs/fullstack-training",
+         "tech": ["HTML", "Sass", "JavaScript"]
+      },
+      {
+         "id": "pickture",
+         "title": "Pickture photo app",
+         "date": "2022-08",
+         "estimatedDate": true,
+         "description": "Photo search and personal gallery app.",
+         "image": "pickture.png",
+         "web": "https://alvarodevs.github.io/pickture_photo_app",
+         "repo": "https://github.com/Alvarodevs/pickture_photo_app",
+         "tech": ["React", "Redux Toolkit"]
+      },
+      {
+         "id": "hotel-miranda",
+         "title": "Hotel Miranda",
+         "date": "2022-10",
+         "estimatedDate": true,
+         "description": "Client website for a fictional hotel.",
+         "image": "Miranda.png",
+         "web": "https://alvarodevs.github.io/hotel_miranda/",
+         "repo": null,
+         "tech": ["HTML", "Sass", "JavaScript"]
+      },
+      {
+         "id": "hotel-miranda-dashboard",
+         "title": "Hotel Miranda dashboard",
+         "date": "2023-01",
+         "estimatedDate": true,
+         "description": "Hotel management dashboard: bookings, rooms, users and reviews.",
+         "image": "dashboard.png",
+         "web": null,
+         "repo": "https://github.com/Alvarodevs/hotel-miranda-react",
+         "tech": ["React", "Redux Toolkit", "Node", "Express"]
+      },
+      {
+         "id": "movies",
+         "title": "Movies app",
+         "date": "2023-02",
+         "estimatedDate": true,
+         "description": "Movie browser built as a technical test.",
+         "image": "movies_react.png",
+         "web": null,
+         "repo": "https://github.com/Alvarodevs/movies_4GigTalent",
+         "tech": ["React"]
+      },
+      {
+         "id": "eshame-cuenta",
+         "title": "Eshame Cuenta",
+         "date": "2025-03",
+         "estimatedDate": true,
+         "description": "Production website.",
+         "image": null,
+         "web": "https://www.eshamecuenta.com",
+         "repo": null,
+         "tech": []
+      },
+      {
+         "id": "salvida",
+         "title": "Salvida",
+         "date": "2025-09",
+         "estimatedDate": true,
+         "description": "Production website.",
+         "image": null,
+         "web": "https://www.salvida.es",
+         "repo": null,
+         "tech": []
+      }
+   ]
+}

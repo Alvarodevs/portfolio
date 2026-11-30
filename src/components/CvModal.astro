@@ -1,0 +1,128 @@
+---
+// Same CV link the previous portfolio used.
+const CV_URL = "https://drive.google.com/file/d/1-vBG20_aj-J8Y2WAuSDZvZ1iJw88jnER/view?usp=sharing";
+---
+
+<dialog class="cv" data-cv-dialog aria-labelledby="cv-title">
+   <div class="cv__head">
+      <h2 id="cv-title">Unlock my CV</h2>
+      <button type="button" class="cv__close" data-close aria-label="Close">×</button>
+   </div>
+   <p class="cv__help">
+      A tiny mahjong: match pairs of identical tiles. A tile is <strong>free</strong> when nothing sits on top of it
+      and its left or right side is open. Clear the board to get the download.
+   </p>
+   <div class="board-wrap">
+      <div class="board" data-board role="grid" aria-label="Mahjong board"></div>
+   </div>
+   <p class="cv__status" data-status role="status"></p>
+   <div class="cv__actions">
+      <button type="button" class="btn" data-restart>New deal</button>
+      <a class="btn btn--accent is-locked" data-download href={CV_URL} target="_blank" rel="noreferrer" aria-disabled="true">
+         Download CV
+      </a>
+   </div>
+</dialog>
+
+<script>
+   import { initMahjong } from "../scripts/mahjong";
+   initMahjong();
+</script>
+
+<style>
+   .cv {
+      width: min(460px, calc(100vw - 2rem));
+      padding: 1.25rem;
+      border: 1.5px solid var(--ink);
+      border-radius: 16px;
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
+   }
+   .cv::backdrop {
+      background: rgb(29 29 27 / 0.45);
+   }
+   .cv__head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+   }
+   .cv__head h2 {
+      margin: 0;
+      font-size: 1.3rem;
+   }
+   .cv__close {
+      border: 0;
+      background: none;
+      font-size: 1.6rem;
+      line-height: 1;
+      cursor: pointer;
+   }
+   .cv__help {
+      margin: 0.5rem 0 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+   }
+   .board-wrap {
+      display: flex;
+      justify-content: center;
+      padding: 0.75rem 0 0.25rem;
+   }
+   .board {
+      position: relative;
+   }
+   .board :global(.tile) {
+      position: absolute;
+      width: var(--tw);
+      height: var(--th);
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 1.5px solid var(--ink);
+      border-radius: 7px;
+      background: #fffdf8;
+      box-shadow:
+         3px 3px 0 var(--paper-2),
+         4px 4px 0 var(--ink);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition:
+         transform 0.12s,
+         background 0.12s;
+   }
+   .board :global(.tile.is-blocked) {
+      cursor: not-allowed;
+      color: var(--muted);
+      background: #f1ece1;
+   }
+   .board :global(.tile.is-selected) {
+      background: var(--accent);
+      color: #fff;
+      transform: translate(-2px, -2px);
+   }
+   .board :global(.tile.is-hint) {
+      outline: 2px dashed var(--accent);
+      outline-offset: 2px;
+   }
+   .board :global(.tile svg) {
+      width: 22px;
+      height: 22px;
+   }
+   .cv__status {
+      min-height: 1.4em;
+      margin: 0.75rem 0 0;
+      font-size: 0.88rem;
+      text-align: center;
+   }
+   .cv__actions {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 0.75rem;
+   }
+   .is-locked {
+      opacity: 0.35;
+      pointer-events: none;
+   }
+</style>
