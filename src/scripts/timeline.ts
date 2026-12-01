@@ -205,7 +205,7 @@ export function initTimeline() {
             const on = i === idx;
             if (on && c.hidden) {
                c.hidden = false;
-               gsap.fromTo(c, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: "power2.out" });
+               gsap.fromTo(c, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: "power2.out" });
             } else if (!on && !c.hidden) {
                c.hidden = true;
                gsap.killTweensOf(c);

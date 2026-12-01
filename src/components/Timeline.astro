@@ -211,9 +211,13 @@ const points = events.map((e) => ({ id: e.id, kind: e.kind, year: e.year, title:
       display: grid;
       width: 100%;
    }
+   /* every card fills the same grid cell, so all share the height of the tallest one
+      and the same top edge: nothing jumps when the card changes */
    .card {
       grid-area: 1 / 1;
-      align-self: end;
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
       background: var(--paper);
       border: 1.5px solid var(--ink);
       border-radius: 14px;
@@ -224,7 +228,7 @@ const points = events.map((e) => ({ id: e.id, kind: e.kind, year: e.year, title:
       box-shadow: 4px 4px 0 var(--accent);
    }
    .card[hidden] {
-      display: block;
+      display: flex;
       visibility: hidden;
    }
    .card__meta {
@@ -280,7 +284,8 @@ const points = events.map((e) => ({ id: e.id, kind: e.kind, year: e.year, title:
       flex-wrap: wrap;
       align-items: center;
       gap: 0.3rem;
-      margin-top: 0.6rem;
+      margin-top: auto;
+      padding-top: 0.6rem;
    }
    .card__link {
       margin-left: auto;
@@ -341,6 +346,26 @@ const points = events.map((e) => ({ id: e.id, kind: e.kind, year: e.year, title:
    @media (hover: none) {
       .legend__keys {
          display: none !important;
+      }
+   }
+
+   /* narrow screens: a slimmer card so more of the oval stays visible */
+   @media (max-width: 640px) {
+      .timeline__center {
+         width: min(440px, 68vw);
+      }
+      .card {
+         padding: 0.7rem 0.8rem;
+      }
+      .card__img {
+         width: 64px;
+         height: 48px;
+      }
+      .card__title {
+         font-size: 1.02rem;
+      }
+      .card__desc {
+         font-size: 0.82rem;
       }
    }
 
