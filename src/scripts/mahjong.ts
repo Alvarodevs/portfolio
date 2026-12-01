@@ -17,7 +17,7 @@ const LAYOUT: Pos[] = [
    { x: 3, y: 1, z: 2 },
    { x: 3, y: 3, z: 2 },
 ];
-const FACES = ["JS", "TS", "React", "Vue", "Node", "CSS", "HTML", "Git", "Py"];
+const FACES = ["JS", "TS", "React", "React Query", "Zustand", "CSS", "HTML", "Git", "AI"];
 
 const overlaps = (a: Pos, b: Pos) => Math.abs(a.x - b.x) < 2 && Math.abs(a.y - b.y) < 2;
 
@@ -91,7 +91,8 @@ export function initMahjong() {
       tiles = LAYOUT.map((p, id) => {
          const el = document.createElement("button");
          el.type = "button";
-         el.className = "tile";
+         // long names get a smaller font so they fit on the tile
+         el.className = faces.get(p)!.length > 5 ? "tile tile--long" : "tile";
          el.textContent = faces.get(p)!;
          el.style.left = `${(p.x * tw) / 2 - p.z * lift + 4}px`;
          el.style.top = `${(p.y * th) / 2 - p.z * lift + 4}px`;
