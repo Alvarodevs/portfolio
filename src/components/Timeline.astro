@@ -298,6 +298,14 @@ const points = events.map((e) => ({ id: e.id, kind: e.kind, year: e.year, title:
       top: 0;
       /* 405 units of the tallest silhouette */
       --evo-h: clamp(100px, 15vh, 150px);
+   }
+   /* phones and tablets: silhouettes at 40% of the desktop size */
+   @media (max-width: 768px) {
+      .walker {
+         --evo-h: clamp(40px, 6vh, 60px);
+      }
+   }
+   .walker {
       width: var(--evo-h);
       height: var(--evo-h);
       pointer-events: none;
